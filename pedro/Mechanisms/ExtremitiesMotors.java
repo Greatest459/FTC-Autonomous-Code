@@ -1,28 +1,44 @@
 package org.firstinspires.ftc.teamcode.pedro.Mechanisms;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class ExtremitiesMotors {
 
-    private DcMotor intakeMotor;
-    private DcMotor shooterMotor;
+    //flywheel
+    public DcMotorEx shooterOne;
+    public DcMotor shooterTwo;
+    private DcMotor transfer;
+    private DcMotor intake;
+    public double shooterTicksPerRev;
 
-    public void init(HardwareMap hwMap) {
-        intakeMotor = hwMap.get(DcMotor.class, "intake");
-        shooterMotor = hwMap.get(DcMotor.class, "shooter");
+    public void init(HardwareMap hwMap) { //you can set up different motors
+        shooterOne = hwMap.get(DcMotorEx.class, "shooter1");
+        shooterOne.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        intakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shooterTwo = hwMap.get(DcMotor.class, "shooter2");
+        shooterTwo.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shooterTwo.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        transfer = hwMap.get(DcMotor.class, "transfer");
+        transfer.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        intake = hwMap.get(DcMotor.class, "intake");
+        intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
-    public void spinIntake(float rightTrigger) {
-        intakeMotor.setPower(rightTrigger);
+    public void spinIntake(double speed) {
+        intake.setPower(speed);
     }
 
-    public void spinShooter(float leftTrigger) {
-        shooterMotor.setPower(leftTrigger);
+    public void spinShooter(double speed) {
+        shooterOne.setPower(speed);
+        shooterTwo.setPower(speed);
+    }
+
+    public void setTransferSpeed(double speed) {
+        transfer.setPower(speed);
     }
 }
-
-//leftT >= 0.7

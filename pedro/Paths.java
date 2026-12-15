@@ -89,6 +89,7 @@ public class Paths extends LinearOpMode {
     public void runOpMode() {
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
+        extremitiesMotors.init(hardwareMap);
         follower.setPose(start);
         follower.update();
 
