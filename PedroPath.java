@@ -65,11 +65,12 @@ public class PedroPath extends LinearOpMode {
     @Override
     public void runOpMode() {
         Scheduler.reset();
+        extremitiesMotors.init(hardwareMap);
+
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
 
-        extremitiesMotors.init(hardwareMap);
 
         waitForStart();
         schedule(autoRoutine());
