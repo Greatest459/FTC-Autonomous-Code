@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.pedro;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -17,7 +16,7 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.teamcode.nathannayef.ExtremitiesMotors;
+import org.firstinspires.ftc.teamcode.pedro.ExtremitiesMotors;
 
 @Autonomous(name = "AutoPath", group = "Autonomous")
 public class PedroPath extends LinearOpMode {
@@ -32,14 +31,27 @@ public class PedroPath extends LinearOpMode {
     private final Pose point2Start = poseFactory.of(57.6944, 17.3739, 0);
     private final Pose point2 = poseFactory.of(131.9501, 33.4827, 0);
 
+    double kf = 0.484; //kv = feedforward
+    double kp = 0.0007; //nayefb@nycstudents.net
+    double targetVelocity = 1140;
+
+    //PF tuning for the flywheel
+    private double calculateMotorPower() {
+        double shooter2velocity = extremitiesMotors.shooterTwo.getVelocity();
+        double error = targetVelocity - shooter2velocity;
+        double power = (error*kp)+kf;
+        return power;
+    }
+
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
                 parallel(
                         follow(follower, path1()),
-                        instant(() -> extremitiesMotors.setShooterSpeed(1))
+                        instant(() -> extremitiesMotors.setShooterSpeed(calculateMotorPower()))
 
                 ),
+                waitMs(500),
                 instant(() -> extremitiesMotors.setTransferSpeed(1)),
                 waitMs(1500),
                 instant(() -> extremitiesMotors.setTransferSpeed(0)),
