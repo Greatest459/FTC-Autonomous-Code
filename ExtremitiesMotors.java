@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.pedro.Mechanisms;
+package org.firstinspires.ftc.teamcode.nathannayef;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -21,8 +21,8 @@ public class ExtremitiesMotors {
         shooterTwo.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         shooterTwo.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        shooterOne.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
-        shooterTwo.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
+        shooterOne.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        shooterTwo.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         transfer = hwMap.get(DcMotor.class, "transfer");
         transfer.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
